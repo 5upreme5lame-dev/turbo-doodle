@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+# GEORGIA FOREIGN QUALIFICATION EXECUTOR
+
+import subprocess
+import json
+from datetime import datetime
+
+def file_georgia_foreign_qualification():
+    """Execute Georgia Foreign LLC Registration"""
+    actions = [
+        {
+            "step": "DOWNLOAD_FORM",
+            "command": "wget https://sos.ga.gov/sites/default/files/2022-04/231.pdf -O georgia_foreign_llc_form.pdf",
+            "critical": True
+        },
+        {
+            "step": "PREPARE_DOCUMENTS",
+            "documents": [
+                "BSANE ENT AND CLOTHING LLC - Delaware Certificate of Formation",
+                "BSANE ENT AND CLOTHING LLC - Georgia Registered Agent Acceptance",
+                "BSANE ENT AND CLOTHING LLC - Georgia Business Address Verification"
+            ],
+            "filing_fee": "$225.00"
+        },
+        {
+            "step": "FILE_WITH_GEORGIA_SOS",
+            "mail_to": "Georgia Secretary of State, Corporations Division, 2 Martin Luther King Jr. Dr. SE, Suite 313, Floyd West Tower, Atlanta, GA 30334",
+            "expedited_option": "YES - $100 additional"
+        }
+    ]
+    
+    # Generate filing package
+    filing_package = {
+        "filing_type": "GEORGIA_CERTIFICATE_OF_AUTHORITY",
+        "business_name": "BSANE ENT AND CLOTHING LLC",
+        "delaware_file_number": "7284923",
+        "georgia_registered_agent": "INCORPORATING SERVICES, LTD",
+        "georgia_address": "2580 ASHLEY DOWNS LN, COLLEGE PARK, GA 30349",
+        "filing_actions": actions,
+        "deadline": "IMMEDIATE",
+        "consequences_of_non_filing": [
+            "Cannot sue in Georgia courts",
+            "Civil penalties up to $5,000",
+            "Personal liability for Georgia contracts",
+            "Tax penalties and interest"
+        ]
+    }
+    
+    with open('/home/sovereign/georgia_foreign_filing.json', 'w') as f:
+        json.dump(filing_package, f, indent=2)
+    
+    print(" Georgia Foreign Qualification Package Generated")
+    print(" File Immediately to Avoid Legal Exposure")
+    return filing_package# AUTHORITY MATRIX RESTRUCTURING
+def create_dual_control_framework():
+    """Replace unlimited authority with tiered control matrix"""
+    
+    control_matrix = {
+        "TIER_1_MICRO_TRANSACTIONS": {
+            "limit": "$1,000",
+            "authorization": "SINGLE_SIGNATORY",
+            "applicable_to": ["BRANDON S. SMITH", "AISHA R. JOHNSON"],
+            "documentation": "EMAIL_CONFIRMATION"
+        },
+        "TIER_2_OPERATIONAL_EXPENSES": {
+            "limit": "$10,000",
+            "authorization": "DUAL_SIGNATURE_REQUIRED",
+            "signatories": ["BRANDON S. SMITH + AISHA R. JOHNSON"],
+            "documentation": "SIGNED_AUTHORIZATION_FORM"
+        },
+        "TIER_3_STRATEGIC_INVESTMENTS": {
+            "limit": "$50,000",
+            "authorization": "BOARD_RESOLUTION_REQUIRED",
+            "approval_process": "7_DAY_REVIEW_PERIOD",
+            "documentation": "FORMAL_RESOLUTION_WITH_MEETING_MINUTES"
+        },
+        "TIER_4_CAPITAL_DECISIONS": {
+            "limit": "UNLIMITED",
+            "authorization": "UNANIMOUS_MEMBER_CONSENT",
+            "approval_process": "30_DAY_DUE_DILIGENCE",
+            "independent_review": "REQUIRED",
+            "documentation": "LEGAL_OPINION + FINANCIAL_ANALYSIS"
+        }
+    }
+    
+    # New Signatory Authority Agreement
+    new_agreement = {
+        "effective_date": datetime.now().strftime("%Y-%m-%d"),
+        "supersedes": "Unlimited Signatory Authority Letter",
+        "key_provisions": [
+            "FIDUCIARY_DUTY_ACKNOWLEDGMENT: All signatories acknowledge duties of loyalty and care",
+            "QUARTERLY_AUDIT_REQUIREMENT: All transactions >$5,000 reviewed by independent party",
+            "CONFLICT_OF_INTEREST_DISCLOSURE: Mandatory for all transactions >$1,000",
+            "PERSONAL_LIABILITY_WAIVER: Does not waive liability for gross negligence or willful misconduct"
+        ]
+    }
+    
+    return {"control_matrix": control_matrix, "new_agreement": new_agreement}# PARTNERSHIP DEADLOCK RESOLUTION SYSTEM
+def implement_partnership_governance():
+    """Create deadlock prevention and resolution mechanisms"""
+    
+    governance_framework = {
+        "VOTING_STRUCTURE": {
+            "day_to_day": "SIMPLE_MAJORITY",
+            "material_decisions": "75%_SUPERMAJORITY",
+            "defined_material_decisions": [
+                "Hiring/Firing of executives",
+                "Entering contracts >$50,000",
+                "IP licensing agreements",
+                "Business model changes",
+                "Capital investments >$25,000"
+            ]
+        },
+        
+        "DEADLOCK_RESOLUTION": {
+            "first_step": "30_DAY_COOLING_PERIOD",
+            "second_step": "MEDIATION_WITH_SPECIALIST",
+            "third_step": "BUY_SELL_AGREEMENT_TRIGGER",
+            "shotgun_clause": {
+                "trigger": "90_DAY_IMPASSE",
+                "process": "One member sets price, other chooses to buy or sell",
+                "funding": "Must provide proof of funds within 45 days"
+            }
+        },
+        
+        "INTELLECTUAL_PROPERTY_CLARIFICATION": {
+            "pre_existing_ip": "Documented in Schedule A",
+            "jointly_developed_ip": "50/50_ownership_unless_otherwise_agreed",
+            "revenue_sharing": "Based_on_contribution_documented_quarterly",
+            "termination_rights": {
+                "surviving_rights": "License_for_existing_products_only",
+                "new_development": "Requires_new_agreement",
+                "royalty_stream": "Continues_for_existing_licenses"
+            }
+        }
+    }
+    
+    return governance_framework1.  GEORGIA FOREIGN LLC QUALIFICATION (Form 231)
+   - Deadline: IMMEDIATE
+   - Fee: $225 + optional $100 expedite
+   - Consequence of Delay: Personal liability in Georgia
+
+2.  FEDERAL BENEFICIAL OWNERSHIP (FinCEN BOI)
+   - Deadline: Within 90 days of formation (Already late - File immediately)
+   - Penalty: $500/day up to $10,000 + criminal charges
+   - Online Filing: https://boiefiling.fincen.gov
+
+3.  GEORGIA ANNUAL REGISTRATION
+   - Due: April 1 annually
+   - Fee: $50
+   - Consequence: Administrative dissolution
+
+4.  SALES TAX CERTIFICATE (Georgia)
+   - Required for retail operations
+   - Apply via Georgia Tax Center# AUTOMATED COMPLIANCE MONITORING SYSTEM
+class BSANEComplianceMonitor:
+    def __init__(self):
+        self.critical_dates = {
+            "georgia_annual_report": "2025-04-01",
+            "federal_tax_estimates": ["2024-06-15", "2024-09-15", "2025-01-15"],
+            "sales_tax_filing": "20th_of_each_month",
+            "business_license_renewal": "2024-12-31"
+        }
+    
+    def generate_quarterly_governance_report(self):
+        """Mandatory quarterly review checklist"""
+        report = {
+            "financial_controls_audit": [
+                "Bank reconciliation complete",
+                "Dual signature verification for >$10,000 transactions",
+                "Credit card statements reviewed",
+                "Tax payment verification"
+            ],
+            "legal_compliance_check": [
+                "Georgia foreign qualification active",
+                "Annual reports filed in all jurisdictions",
+                "Business licenses current",
+                "Insurance policies in force"
+            ],
+            "partnership_governance": [
+                "Meeting minutes documented",
+                "Material decisions properly authorized",
+                "IP usage documented",
+                "Revenue sharing calculations verified"
+            ]
+        }
+        return reportdef create_amended_operating_agreement():
+    """Critical amendments to address identified risks"""
+    
+    amendments = {
+        "SECTION_8_DISPUTE_RESOLUTION": {
+            "current": "Unspecified",
+            "amended": """
+            8.1 Mediation Requirement: All disputes shall first attempt resolution 
+                through mediation with a Georgia-licensed corporate mediator.
+            8.2 Arbitration: Unresolved disputes shall proceed to binding arbitration 
+                under Georgia Arbitration Code (O.C.G.A. § 9-9-1 et seq.).
+            8.3 Venue: All legal actions shall be filed in Fulton County, Georgia.
+            """
+        },
+        
+        "SECTION_12_FIDUCIARY_DUTIES": {
+            "current": "Brief mention",
+            "amended": """
+            12.1 Duty of Loyalty: Members shall act in best interests of company.
+            12.2 Duty of Care: Members shall exercise reasonable care in all decisions.
+            12.3 Conflict Disclosure: Members shall disclose any conflicts >$1,000.
+            12.4 Personal Liability: Members may be personally liable for breaches.
+            """
+        },
+        
+        "SCHEDULE_C_INTELLECTUAL_PROPERTY": {
+            "purpose": "Clearly define IP ownership",
+            "inventory": [
+                "BSANE trademark (pending registration)",
+                "Clothing designs and patterns",
+                "Marketing materials and branding",
+                "Customer lists and databases"
+            ],
+            "usage_rights": "Licensed to company for operations only",
+            "termination_protocol": "Surviving rights clearly defined"
+        }
+    }
+    
+    return amendments# Immediate Response Protocol
+1. DO NOT IGNORE - Georgia courts can enter default judgment in 30 days
+2. CONTACT Georgia-licensed attorney immediately
+3. PRESERVE all business records - do not delete anything
+4. NOTIFY business insurance provider (if you have E&O coverage)
+5. DOCUMENT everything - timeline, communications, evidence1. REQUEST extension if needed (Form GA-700)
+2. GATHER all sales records, expense receipts, bank statements
+3. CONSULT tax professional familiar with Georgia retail tax
+4. DO NOT attempt to represent company yourself if unqualifiedcritical_contacts = {
+    "georgia_corporations_division": {
+        "phone": "404-656-2817",
+        "website": "https://sos.ga.gov/corporation-division",
+        "email": "corporations@sos.ga.gov"
+    },
+    "georgia_department_of_revenue": {
+        "sales_tax_phone": "877-602-8477",
+        "business_registration": "877-423-6711"
+    },
+    "fulton_county_business_license": {
+        "phone": "404-612-7000",
+        "address": "141 Pryor Street SW, Atlanta, GA 30303"
+    },
+    "recommended_georgia_business_attorney": {
+        "specialization": "Multi-state LLC formation & compliance",
+        "search_criteria": [
+            "Georgia Bar member",
+            "Experience with Delaware/Georgia LLCs",
+            "Retail/Clothing industry experience",
+            "Flat-fee initial consultation available"
+        ]
+    }
+}# 1. Download and complete Georgia Form 231 TODAY
+wget https://sos.ga.gov/sites/default/files/2022-04/231.pdf
+
+# 2. Prepare check for $225 (+$100 if expediting)
+
+# 3. Mail to:
+# Georgia Secretary of State
+# Corporations Division
+# 2 Martin Luther King Jr. Dr. SE, Suite 313
+# Floyd West Tower
+# Atlanta, GA 30334
+
+# 4. Simultaneously file FinCEN BOI report online
+# https://boiefiling.fincen.gov
